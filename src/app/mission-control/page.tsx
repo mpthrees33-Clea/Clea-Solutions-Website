@@ -83,7 +83,7 @@ export default function MissionControlPage() {
       {/* Hero */}
       <section className="section" style={{ paddingBottom: "3rem" }}>
         <div className="container">
-          <Link href="/work" className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.12em", color: "var(--ink-muted)" }}>
+          <Link href="/work" className="mono" style={{ display: "block", width: "fit-content", fontSize: "0.72rem", letterSpacing: "0.12em", color: "var(--ink-muted)" }}>
             ← ALL WORK
           </Link>
           <div className="eyebrow" style={{ margin: "2.5rem 0 1.5rem", display: "inline-flex", alignItems: "center" }}>

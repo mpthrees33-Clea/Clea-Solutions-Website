@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import Mark from "./Mark";
 
 const LINKS = [
-  { href: "/work", label: "Platform" },
+  { href: "/#story", label: "How it works" },
+  { href: "/work", label: "Work" },
   { href: "/mission-control", label: "Mission Control" },
-  { href: "/#thesis", label: "Approach" },
 ];
 
 export default function Navbar() {

@@ -101,7 +101,7 @@ const GALLERY = [
     alt: "Audit trail of resolved approvals",
     label: "Audit trail",
     caption:
-      "Every resolved approval is an immutable audit row — who approved what, when, on which agent run, with the evidence attached.",
+      "Every resolved approval is kept as an audit row — who approved what, when, on which agent run, with the evidence attached.",
   },
   {
     src: shotMeetings,
@@ -229,7 +229,7 @@ export default function SalesHubPage() {
     <>
       <section className="section" style={{ paddingBottom: "3rem" }}>
         <div className="container">
-          <Link href="/work" className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.12em", color: "var(--ink-muted)" }}>
+          <Link href="/work" className="mono" style={{ display: "block", width: "fit-content", fontSize: "0.72rem", letterSpacing: "0.12em", color: "var(--ink-muted)" }}>
             ← ALL WORK
           </Link>
           <div className="eyebrow" style={{ margin: "2.5rem 0 1.5rem", display: "inline-flex", alignItems: "center" }}>

@@ -9,12 +9,12 @@ const ENGAGEMENT_STEPS = [
   {
     num: "01",
     title: "Free assessment call",
-    body: "Thirty minutes. You describe the workflow, I tell you honestly whether AI is a fit. Sometimes the answer is no, and I'll tell you that too.",
+    body: "Thirty minutes. Walk me through one job that's open right now and everything it touches. I'll tell you honestly whether this is a fit. Sometimes the answer is no, and I'll tell you that too.",
   },
   {
     num: "02",
     title: `${PILOT_PRICE}, ${PILOT_LENGTH}`,
-    body: "One workflow: quote intake, or a purchase order into a sales order. Your documents, inside your tenant, scored before anyone calls it done. You own the code and the configuration.",
+    body: "One workflow: quote intake, or a purchase order into a sales order. I build it alongside the people who'll use it, on your documents, inside your tenant. It's scored before anyone calls it done. You own the code and the configuration.",
   },
   {
     num: "03",
@@ -67,10 +67,11 @@ export default function Contact() {
               marginBottom: "1.25rem",
             }}
           >
-            Tell me what you&rsquo;re trying to solve.
+            Bring one job. We&rsquo;ll build it with your team.
           </h1>
           <p style={{ fontSize: "1.1rem", color: "var(--ink-muted)", lineHeight: 1.6 }}>
-            Short notes are welcome. I read every message personally and reply within two
+            Pick one that&rsquo;s open right now and tell me a little about it. Short notes
+            are welcome. I read every message personally and reply within two
             business days, usually sooner.
           </p>
         </div>
@@ -204,7 +205,7 @@ export default function Contact() {
               <textarea
                 id="description"
                 name="description"
-                placeholder="A few sentences about the workflow, decision, or document type you'd like to automate."
+                placeholder="A few sentences about a job that's open right now, and what you'd like to see in one place."
                 rows={6}
                 required
                 className="form-input"

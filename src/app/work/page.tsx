@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Work · Clea Solutions",
@@ -103,8 +104,11 @@ export default function WorkPage() {
               One platform, and the tools around it.
             </h1>
             <p style={{ fontSize: "1.1rem", color: "var(--ink-muted)", lineHeight: 1.6 }}>
-              These aren&rsquo;t disconnected projects. The platform pieces feed each
-              other — documents become orders, orders become quotes, every agent is
+              These are the working pieces behind{" "}
+              <Link href="/#story" className="btn-link">
+                one picture of the business
+              </Link>
+              . Documents become orders, orders become quotes, and every agent is
               observed from one control plane. The standalone tools are live and open
               to try right now.
             </p>

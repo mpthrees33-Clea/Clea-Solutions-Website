@@ -20,8 +20,8 @@ export default function Footer() {
             </span>
           </div>
           <p className="muted" style={{ fontSize: "0.9rem", maxWidth: "420px" }}>
-            Enterprise-grade agentic AI harnesses and infrastructure. Every agent
-            grounded, governed, and observed — and your data stays{" "}
+            One picture of your business, and everyone works from it their own way.
+            Your data stays{" "}
             <em className="text-accent-deep" style={{ fontStyle: "normal" }}>inside your walls</em>.
           </p>
         </div>

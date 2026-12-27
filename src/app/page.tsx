@@ -3,53 +3,101 @@ import Link from "next/link";
 import HeroTitle from "@/components/motion/HeroTitle";
 import RevealSection from "@/components/motion/RevealSection";
 import MissionControlScroll from "@/components/motion/MissionControlScroll";
-import { PILOT_PRICE } from "@/data/offer";
+import JobStory from "@/components/story/JobStory";
+import { PILOT_LENGTH, PILOT_PRICE } from "@/data/offer";
 
 export default function Home() {
   return (
     <>
-      {/* (01) Hero */}
       <section className="section section-hero">
         <div className="container">
-          <div style={{ maxWidth: "900px" }}>
-            <div className="eyebrow fade-up" style={{ marginBottom: "2rem", display: "inline-flex", alignItems: "center" }}>
-              <span className="dot-mark" />
-              (01) · Clea Solutions
-            </div>
+          <div style={{ maxWidth: "940px" }}>
             <HeroTitle className="display display-xl">
-              Anyone can demo an agent. Shipping one takes a <em>harness</em>.
+              One picture of your business. Everyone works from it <em>their own way</em>.
             </HeroTitle>
             <p
               className="fade-up fade-up-d2"
               style={{
                 fontSize: "1.2rem",
-                lineHeight: 1.55,
+                lineHeight: 1.6,
                 color: "var(--ink-muted)",
-                maxWidth: "640px",
+                maxWidth: "620px",
                 margin: "1.75rem 0 2.5rem",
               }}
             >
-              Clea Solutions builds that harness for commercial distributors and
-              wholesale sales teams who still key quotes and purchase orders by hand.
-              Grounding, validation, and a person on the uncertain line. The pilot runs
-              in your tenant, on your documents.
+              For commercial distributors and their sales teams. Clea connects what you
+              already run, and gives each person a screen built around their own day. When
+              the day changes, they ask, and the screen changes with it.
             </p>
             <div className="fade-up fade-up-d3" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-              <a href="#mission-control" className="btn btn-primary">
-                See the platform
+              <a href="#story" className="btn btn-primary">
+                Follow one job
                 <span aria-hidden>↓</span>
               </a>
               <Link href="/contact" className="btn btn-ghost">
-                {`See the ${PILOT_PRICE} pilot`}
+                Bring one of yours
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats strip */}
+      {/* One job, five steps */}
+      <section id="story" className="story-section">
+        <div className="container">
+          <div style={{ maxWidth: "640px" }}>
+            <h2 className="display" style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", marginBottom: "1.1rem" }}>
+              Start with one job.
+            </h2>
+            <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", lineHeight: 1.7 }}>
+              A library is getting a new floor. Everything on this screen works, so press
+              things. The project, the people and the numbers are made up.
+            </p>
+          </div>
+          <JobStory />
+        </div>
+      </section>
+
+      {/* Running today */}
       <section style={{ background: "var(--bg-tint)", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)" }}>
-        <div className="container" style={{ padding: "3.5rem 1.5rem" }}>
+        <div className="container" style={{ padding: "4rem 1.5rem" }}>
+          <RevealSection>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr auto",
+                gap: "3rem",
+                alignItems: "center",
+              }}
+              className="proof-grid"
+            >
+              <div style={{ maxWidth: "640px" }}>
+                <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
+                  <span className="dot-mark" />
+                  Running today
+                </div>
+                <h2 className="display" style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)", marginBottom: "1rem" }}>
+                  Don&rsquo;t take our word for it. <em>Run the pipeline.</em>
+                </h2>
+                <p style={{ color: "var(--ink-muted)", fontSize: "1rem", lineHeight: 1.65 }}>
+                  The parts we&rsquo;re allowed to show run live on this site — the rest is
+                  documented as sanitized architecture. Feed the PO pipeline a sample
+                  purchase order and watch every validation gate fire.
+                </p>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", alignItems: "flex-start" }}>
+                <Link href="/po-idp" className="btn btn-accent">
+                  Run the PO demo
+                  <span aria-hidden>→</span>
+                </Link>
+                <Link href="/work" className="btn-link">
+                  Browse everything we&rsquo;ve built
+                  <span aria-hidden>→</span>
+                </Link>
+              </div>
+            </div>
+          </RevealSection>
+          <hr className="rule" style={{ margin: "3.5rem 0" }} />
           <RevealSection targets=".stats-grid > div">
             <div
               style={{
@@ -68,26 +116,13 @@ export default function Home() {
         </div>
         <style>{`
           @media (max-width: 720px) {
+            .proof-grid { grid-template-columns: 1fr !important; }
             .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2rem 1.5rem !important; }
           }
         `}</style>
       </section>
 
-      {/* Ticker */}
-      <div className="ticker">
-        <div className="ticker-track">
-          {[...Array(2)].flatMap((_, k) =>
-            TICKER_ITEMS.map((item, i) => (
-              <span key={`${k}-${i}`} className="ticker-item" style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}>
-                <span className="ticker-dot">◆</span>
-                {item}
-              </span>
-            )),
-          )}
-        </div>
-      </div>
-
-      {/* (02) The thesis */}
+      {/* What holds it up */}
       <section className="section" id="thesis">
         <div className="container">
           <RevealSection>
@@ -103,7 +138,7 @@ export default function Home() {
               <div>
                 <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center" }}>
                   <span className="dot-mark" />
-                  (02) · The problem
+                  What holds it up
                 </div>
               </div>
               <div style={{ maxWidth: "720px" }}>
@@ -134,21 +169,21 @@ export default function Home() {
 
       <hr className="rule" />
 
-      {/* (03) Mission Control — pinned scrubbed centerpiece */}
+      {/* Mission Control — pinned scrubbed centerpiece */}
       <div id="mission-control">
         <MissionControlScroll />
       </div>
 
       <hr className="rule" />
 
-      {/* (04) How the pieces connect */}
+      {/* How the pieces connect */}
       <section className="section">
         <div className="container">
           <RevealSection>
             <div style={{ marginBottom: "4rem", maxWidth: "720px" }}>
               <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
                 <span className="dot-mark" />
-                (04) · One platform, not point solutions
+                One platform, not point solutions
               </div>
               <h2 className="display" style={{ fontSize: "clamp(1.9rem, 3.8vw, 2.75rem)" }}>
                 Every system feeds the next.
@@ -184,122 +219,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* (05) Live proof band */}
-      <section style={{ background: "var(--bg-tint)", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)" }}>
-        <div className="container" style={{ padding: "4rem 1.5rem" }}>
-          <RevealSection>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr auto",
-                gap: "3rem",
-                alignItems: "center",
-              }}
-              className="proof-grid"
-            >
-              <div style={{ maxWidth: "640px" }}>
-                <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
-                  <span className="dot-mark" />
-                  (05) · Live proof
-                </div>
-                <h2 className="display" style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)", marginBottom: "1rem" }}>
-                  Don&rsquo;t take our word for it. <em>Run the pipeline.</em>
-                </h2>
-                <p style={{ color: "var(--ink-muted)", fontSize: "1rem", lineHeight: 1.65 }}>
-                  The parts we&rsquo;re allowed to show run live on this site — the rest is
-                  documented as sanitized architecture. Feed the PO pipeline a sample
-                  purchase order and watch every validation gate fire.
-                </p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", alignItems: "flex-start" }}>
-                <Link href="/po-idp" className="btn btn-accent">
-                  Run the PO demo
-                  <span aria-hidden>→</span>
-                </Link>
-                <Link href="/work" className="btn-link">
-                  Browse everything we&rsquo;ve built
-                  <span aria-hidden>→</span>
-                </Link>
-              </div>
-            </div>
-          </RevealSection>
-        </div>
-        <style>{`
-          @media (max-width: 720px) {
-            .proof-grid { grid-template-columns: 1fr !important; }
-          }
-        `}</style>
-      </section>
-
-      {/* (06) Principles */}
-      <section className="section">
-        <div className="container">
-          <RevealSection>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "minmax(180px, 220px) 1fr",
-                gap: "3rem",
-                alignItems: "start",
-                marginBottom: "4rem",
-              }}
-              className="principles-header"
-            >
-              <div>
-                <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center" }}>
-                  <span className="dot-mark" />
-                  (06) · Approach
-                </div>
-              </div>
-              <h2
-                className="display"
-                style={{
-                  fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-                  maxWidth: "720px",
-                }}
-              >
-                Three things that separate <em>a demo</em> from a system you can
-                actually deploy.
-              </h2>
-            </div>
-          </RevealSection>
-
-          <RevealSection targets=".grid-3 > div">
-            <div className="grid-3">
-              <Principle
-                num="01"
-                title="Generic AI guesses. Harnesses verify."
-                body="Off-the-shelf chatbots will always give you an answer, even when they're making it up. We build the gates around the model: every output is checked against its source, reconciled deterministically, or handed to a person — before it reaches your books."
-              />
-              <Principle
-                num="02"
-                title="Grounded in your business, deterministic where it counts."
-                body="Agents are grounded in your documents, your terminology, your way of working. Retrieval answers cite their source rows. Prices and totals come from deterministic engines, never from a model's imagination."
-              />
-              <Principle
-                num="03"
-                title="It does the task, end to end, observed."
-                body="The value isn't a chat window. It's the purchase order that becomes a validated sales order, the reply drafted in your voice, the quote that adds up — with every agent's prompt, tools, and memory governed from one control plane."
-              />
-            </div>
-          </RevealSection>
-        </div>
-        <style>{`
-          @media (max-width: 720px) {
-            .principles-header { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
-          }
-        `}</style>
-      </section>
-
       <hr className="rule" />
 
-      {/* (07) Security answers */}
+      {/* Security answers */}
       <section className="section">
         <div className="container">
           <RevealSection>
             <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
               <span className="dot-mark" />
-              (07) · Before a security review
+              Before a security review
             </div>
             <h2
               className="display"
@@ -329,7 +257,7 @@ export default function Home() {
 
       <hr className="rule" />
 
-      {/* (08) Founder */}
+      {/* Founder */}
       <section className="section">
         <div className="container">
           <RevealSection>
@@ -345,7 +273,7 @@ export default function Home() {
               <div>
                 <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center" }}>
                   <span className="dot-mark" />
-                  (08) · Who you&rsquo;ll work with
+                  Who you&rsquo;ll work with
                 </div>
               </div>
               <div
@@ -392,8 +320,8 @@ export default function Home() {
                     So I spent the last year learning to build the fix myself, relentlessly.
                     Today I design and run the agent infrastructure — orchestration, evals,
                     guardrails, observability — behind a commercial distributor&rsquo;s sales,
-                    quoting, and customer-service platforms. Every system on this site was
-                    built, deployed, and is maintained by me. When you call, you talk to the
+                    quoting, and customer-service platforms. Every case study on this
+                    site was built, deployed, and is maintained by me. When you call, you talk to the
                     person who understands your day-to-day because I&rsquo;ve lived it, and who
                     also writes the code.
                   </p>
@@ -417,59 +345,24 @@ export default function Home() {
 
       <hr className="rule" />
 
-      {/* (09) Closing */}
+      {/* The offer */}
       <section className="section">
         <div className="container">
           <RevealSection>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr auto",
-                gap: "3rem",
-                alignItems: "end",
-                flexWrap: "wrap",
-              }}
-              className="closing-grid"
-            >
-              <div style={{ maxWidth: "640px" }}>
-                <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
-                  <span className="dot-mark" />
-                  (09) · In practice
-                </div>
-                <p
-                  className="display"
-                  style={{
-                    fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)",
-                    lineHeight: 1.3,
-                  }}
-                >
-                  Every agent ships with a paper trail: outputs that{" "}
-                  <em>show their sources,</em>{" "}tools that log every call, and the
-                  honest answer when the system isn&rsquo;t sure.
-                </p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", alignItems: "flex-start" }}>
-                <Link href="/mission-control" className="btn-link">
-                  See the control plane
-                  <span aria-hidden>→</span>
-                </Link>
-                <Link href="/work" className="btn-link">
-                  Browse the platform
-                  <span aria-hidden>→</span>
-                </Link>
-                <Link href="/contact" className="btn-link">
-                  {`See the ${PILOT_PRICE} pilot`}
-                  <span aria-hidden>→</span>
-                </Link>
-              </div>
+            <div style={{ maxWidth: "720px" }}>
+              <h2 className="display" style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", marginBottom: "1.25rem" }}>
+                Bring one job. We&rsquo;ll build it with your team.
+              </h2>
+              <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", lineHeight: 1.7, marginBottom: "2rem" }}>
+                {`Start with a free 30-minute call about a job that’s open right now. If it’s a fit, the pilot is ${PILOT_PRICE} and takes ${PILOT_LENGTH}. It runs in your tenant, on your documents, and you own what gets built.`}
+              </p>
+              <Link href="/contact" className="btn btn-primary">
+                Set up the call
+                <span aria-hidden>→</span>
+              </Link>
             </div>
           </RevealSection>
         </div>
-        <style>{`
-          @media (max-width: 720px) {
-            .closing-grid { grid-template-columns: 1fr !important; }
-          }
-        `}</style>
       </section>
     </>
   );
@@ -494,16 +387,6 @@ const SECURITY_ANSWERS = [
   },
 ];
 
-const TICKER_ITEMS = [
-  "EVERY AGENT OBSERVABLE",
-  "GROUNDED OR IT ESCALATES",
-  "ENTRA ID · AZURE AI",
-  "RUNS ON YOUR HARDWARE",
-  "FIXED-PRICE PILOT",
-  "HUMAN HANDOFF BUILT IN",
-  "EVERY ANSWER SHOWS ITS SOURCE",
-];
-
 function Stat({
   figure,
   label,
@@ -523,45 +406,6 @@ function Stat({
         {suffix && <span style={{ fontSize: "0.55em", color: "var(--ink-muted)", marginLeft: "0.05em" }}>{suffix}</span>}
       </div>
       <span className="stat-label">{label}</span>
-    </div>
-  );
-}
-
-function Principle({ num, title, body }: { num: string; title: string; body: string }) {
-  return (
-    <div>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
-        <span
-          style={{
-            width: "28px",
-            height: "1px",
-            background: "var(--accent)",
-            display: "inline-block",
-          }}
-        />
-        <span
-          className="mono"
-          style={{
-            fontSize: "0.72rem",
-            color: "var(--accent)",
-            letterSpacing: "0.12em",
-          }}
-        >
-          {num}
-        </span>
-      </div>
-      <h3
-        style={{
-          fontSize: "1.2rem",
-          fontWeight: 500,
-          marginBottom: "0.85rem",
-          letterSpacing: "-0.01em",
-          color: "var(--ink)",
-        }}
-      >
-        {title}
-      </h3>
-      <p style={{ color: "var(--ink-muted)", fontSize: "0.95rem", lineHeight: 1.65 }}>{body}</p>
     </div>
   );
 }

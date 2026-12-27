@@ -30,9 +30,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Clea Solutions · Enterprise-grade agentic AI harnesses",
+  title: "Clea Solutions · One picture of your business",
   description:
-    "Harnesses for commercial distributors and wholesale sales teams. Grounding, validation, and a person on the uncertain line. Pilots run in your tenant.",
+    "For commercial distributors and their sales teams. Clea connects what you already run, and gives each person a screen built around their own day.",
 };
 
 export default function RootLayout({

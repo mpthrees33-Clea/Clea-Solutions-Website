@@ -147,7 +147,7 @@ export default function MissionControlScroll() {
       <div className="container" style={{ paddingTop: "4.5rem", paddingBottom: "3rem" }}>
         <div className="eyebrow" style={{ marginBottom: "1.5rem", display: "inline-flex", alignItems: "center" }}>
           <span className="dot-mark" />
-          (03) · One pane of glass
+          One pane of glass
         </div>
         <h2 className="display" style={{ fontSize: "clamp(1.9rem, 3.8vw, 2.75rem)", maxWidth: "760px", marginBottom: "2.5rem" }}>
           Mission Control: every agent, every tool, every memory — <em>observed</em>.
