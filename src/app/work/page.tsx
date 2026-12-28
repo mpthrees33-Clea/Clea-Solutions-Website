@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MissionControlScroll from "@/components/motion/MissionControlScroll";
+import RevealSection from "@/components/motion/RevealSection";
 
 export const metadata: Metadata = {
   title: "Work · Clea Solutions",
@@ -104,9 +106,9 @@ export default function WorkPage() {
               One platform, and the tools around it.
             </h1>
             <p style={{ fontSize: "1.1rem", color: "var(--ink-muted)", lineHeight: 1.6 }}>
-              These are the working pieces behind{" "}
-              <Link href="/#story" className="btn-link">
-                one picture of the business
+              This is the technical side of{" "}
+              <Link href="/" className="btn-link">
+                the story on the homepage
               </Link>
               . Documents become orders, orders become quotes, and every agent is
               observed from one control plane. The standalone tools are live and open
@@ -132,6 +134,60 @@ export default function WorkPage() {
           </p>
         </div>
       </section>
+
+      <hr className="rule" />
+
+      {/* What holds it up */}
+      <section className="section" id="thesis">
+        <div className="container">
+          <RevealSection>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "minmax(180px, 220px) 1fr",
+                gap: "3rem",
+                alignItems: "start",
+              }}
+              className="thesis-grid"
+            >
+              <div>
+                <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center" }}>
+                  <span className="dot-mark" />
+                  What holds it up
+                </div>
+              </div>
+              <div style={{ maxWidth: "720px" }}>
+                <h2 className="display" style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", marginBottom: "1.5rem" }}>
+                  The model is <em>10%</em> of the system.
+                </h2>
+                <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", lineHeight: 1.7, marginBottom: "1.25rem" }}>
+                  A raw language model will always give you an answer — even when it&rsquo;s
+                  making one up. That&rsquo;s fine for brainstorming and fatal for orders,
+                  quotes, and customer email. What separates a demo from production is
+                  everything wrapped around the model: content gates, per-field source
+                  grounding, deterministic math, scoped tool permissions, governed
+                  memory, escalation paths, and a control plane that watches all of it.
+                </p>
+                <p style={{ fontSize: "1.1rem", lineHeight: 1.7 }}>
+                  That other 90% is what we build.
+                </p>
+              </div>
+            </div>
+          </RevealSection>
+        </div>
+        <style>{`
+          @media (max-width: 720px) {
+            .thesis-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+          }
+        `}</style>
+      </section>
+
+      <hr className="rule" />
+
+      {/* Mission Control — pinned scrubbed centerpiece */}
+      <div id="mission-control">
+        <MissionControlScroll />
+      </div>
     </>
   );
 }

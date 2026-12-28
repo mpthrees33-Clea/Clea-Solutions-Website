@@ -29,10 +29,15 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const title = "Clea Solutions · Keep your reps in front of customers";
+const description =
+  "Sales Hub for outside reps at materials distributors. It handles the samples, ERP entry, follow-ups and call notes, and every rep can make it their own.";
+
 export const metadata: Metadata = {
-  title: "Clea Solutions · One picture of your business",
-  description:
-    "For commercial distributors and their sales teams. Clea connects what you already run, and gives each person a screen built around their own day.",
+  title,
+  description,
+  openGraph: { title, description, siteName: "Clea Solutions", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

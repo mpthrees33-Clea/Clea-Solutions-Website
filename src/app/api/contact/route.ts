@@ -51,7 +51,9 @@ export async function POST(request: Request) {
   const email = oneLine(typeof body.email === 'string' ? body.email : '');
   const phone = oneLine(typeof body.phone === 'string' ? body.phone : '');
   const description = typeof body.description === 'string' ? body.description.trim() : '';
-  const honeypot = typeof body.company === 'string' ? body.company.trim() : '';
+  const company = oneLine(typeof body.company === 'string' ? body.company : '');
+  // Never use a real field name here: browsers autofill those, and a real lead would be dropped.
+  const honeypot = typeof body.leave_blank === 'string' ? body.leave_blank.trim() : '';
 
   // Bots fill the hidden field; pretend it worked and drop the message.
   if (honeypot) {
@@ -65,6 +67,7 @@ export async function POST(request: Request) {
     name.length > 200 ||
     email.length > 320 ||
     phone.length > 50 ||
+    company.length > 200 ||
     description.length > 5000 ||
     !EMAIL_RE.test(email)
   ) {
@@ -84,6 +87,7 @@ export async function POST(request: Request) {
 
   const lines = [
     `Name: ${name}`,
+    `Company: ${company || '(not provided)'}`,
     `Email: ${email}`,
     `Phone: ${phone || '(not provided)'}`,
     '',
@@ -103,7 +107,7 @@ export async function POST(request: Request) {
       from: fromAddress,
       to: [toAddress],
       reply_to: email,
-      subject: `New inquiry from ${name}`,
+      subject: `New inquiry from ${name}${company ? `, ${company}` : ''}`,
       text: lines.join('\n'),
     }),
   });

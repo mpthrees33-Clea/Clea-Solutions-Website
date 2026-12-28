@@ -11,7 +11,7 @@
   --accent-deep: #BCD077; /* on dark, "deep" is the brighter hover state */
   --accent-soft: #57632F;
   --accent-wash: rgba(157, 178, 90, 0.08);
-  --max-w: 1120px;
+  --max-w: 1260px;
   --gutter: 1.5rem;
   /* legacy alias: old serif references inherit the display grotesk */
   --font-serif: var(--font-display);
@@ -393,17 +393,6 @@ a:hover {
   color: var(--accent);
 }
 
-/* ─── Homepage story ─── */
-.story-section {
-  scroll-margin-top: 68px;
-  padding: 5rem 0 3rem;
-  border-top: 1px solid var(--rule);
-}
-
-@media (max-width: 720px) {
-  .story-section { padding: 3.5rem 0 1rem; }
-}
-
 /* ─── Misc ─── */
 ::selection {
   background: var(--accent);
@@ -487,7 +476,7 @@ a:hover {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--rule);
-  background: rgba(11, 12, 14, 0.75);
+  background: rgba(11, 12, 14, 0.98);
   backdrop-filter: saturate(180%) blur(8px);
   -webkit-backdrop-filter: saturate(180%) blur(8px);
 }
@@ -610,7 +599,7 @@ a:hover {
     justify-content: center;
     margin: 0.85rem var(--gutter) 0.75rem;
     padding: 0.8rem 1rem;
-    border-bottom: 0;
+    border-bottom: 1px solid var(--rule-strong);
   }
 }
 
@@ -754,4 +743,19 @@ a:hover {
     justify-content: flex-start;
     gap: 0.85rem 1.25rem;
   }
+}
+
+/* "Save it as a PDF" on the homepage prints just the brochure: everything outside it goes away,
+   and the boxes around it stop taking up room. */
+@media print {
+  @page { size: letter; margin: 0; }
+  html[data-print="sheet"] body *:not([data-printing], [data-printing] *, :has([data-printing])) { display: none !important; }
+  html[data-print="sheet"] body,
+  html[data-print="sheet"] body *:has([data-printing]) {
+    display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+    width: auto !important; max-width: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important;
+    transform: none !important; container-type: normal !important; background: none !important; box-shadow: none !important;
+  }
+  html[data-print="sheet"] [data-printing] { width: 8.5in !important; height: 10.98in !important; aspect-ratio: auto !important; box-shadow: none !important; }
+  html[data-print="sheet"] [data-printing] * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

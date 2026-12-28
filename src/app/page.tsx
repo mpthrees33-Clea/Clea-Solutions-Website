@@ -1,458 +1,398 @@
 import Image from "next/image";
 import Link from "next/link";
-import HeroTitle from "@/components/motion/HeroTitle";
-import RevealSection from "@/components/motion/RevealSection";
-import MissionControlScroll from "@/components/motion/MissionControlScroll";
-import JobStory from "@/components/story/JobStory";
-import { PILOT_LENGTH, PILOT_PRICE } from "@/data/offer";
+import StartForm from "@/components/StartForm";
+import c from "@/components/case.module.css";
+import Hub from "@/components/hub/Hub";
+import { hubFonts } from "@/components/hub/fonts";
+import { DayProvider } from "@/components/hub/store";
+import { Bar, FourPhones, Hours, MakeItHers, Panel, PhonePanel, Recap, Team, Tree, Yours } from "@/components/hub/story";
+import s from "@/components/hub/story.module.css";
+import { Brochure, Calendar, CarNote, Deck, Jobs, Month, Route, Samples, Sent } from "@/components/hub/views";
+import { PILOT_LENGTH, PILOT_PRICE, PILOT_STEPS, QUESTIONS } from "@/data/offer";
 
 export default function Home() {
   return (
-    <>
-      <section className="section section-hero">
-        <div className="container">
-          <div style={{ maxWidth: "940px" }}>
-            <HeroTitle className="display display-xl">
-              One picture of your business. Everyone works from it <em>their own way</em>.
-            </HeroTitle>
-            <p
-              className="fade-up fade-up-d2"
-              style={{
-                fontSize: "1.2rem",
-                lineHeight: 1.6,
-                color: "var(--ink-muted)",
-                maxWidth: "620px",
-                margin: "1.75rem 0 2.5rem",
-              }}
-            >
-              For commercial distributors and their sales teams. Clea connects what you
-              already run, and gives each person a screen built around their own day. When
-              the day changes, they ask, and the screen changes with it.
-            </p>
-            <div className="fade-up fade-up-d3" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-              <a href="#story" className="btn btn-primary">
-                Follow one job
-                <span aria-hidden>↓</span>
-              </a>
-              <Link href="/contact" className="btn btn-ghost">
-                Bring one of yours
-              </Link>
+    <div className={`${s.story} ${hubFonts}`}>
+      <DayProvider>
+        <section className={s.hero} id="hub" style={{ scrollMarginTop: 68 }}>
+          <div className={s.wrap}>
+            <div className={s.heroTop}>
+              <h1>Keep your reps in front of customers.</h1>
+              <div>
+                <p>
+                  Sales Hub handles what sends them back to a laptop: sample orders, ERP entry, follow-ups, call notes, decks.
+                  It’s built for outside reps at materials distributors, and every rep can make it their own.
+                </p>
+                <div className={s.heroBtns}>
+                  <a href="#call" className="btn btn-primary">
+                    Set up a call
+                  </a>
+                  <a href="#tuesday" className="btn btn-ghost">
+                    Work a rep’s Tuesday
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* One job, five steps */}
-      <section id="story" className="story-section">
-        <div className="container">
-          <div style={{ maxWidth: "640px" }}>
-            <h2 className="display" style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", marginBottom: "1.1rem" }}>
-              Start with one job.
-            </h2>
-            <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", lineHeight: 1.7 }}>
-              A library is getting a new floor. Everything on this screen works, so press
-              things. The project, the people and the numbers are made up.
+            <Hub />
+            <p className={s.fine}>
+              Go ahead, click around. The company, the customers and the numbers are made up. My month, Presentations and
+              Calendar are new for this demo. The rest of the menu comes from{" "}
+              <Link href="/sales-hub">the Sales Hub I built</Link>.
             </p>
           </div>
-          <JobStory />
-        </div>
-      </section>
+        </section>
 
-      {/* Running today */}
-      <section style={{ background: "var(--bg-tint)", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)" }}>
-        <div className="container" style={{ padding: "4rem 1.5rem" }}>
-          <RevealSection>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr auto",
-                gap: "3rem",
-                alignItems: "center",
-              }}
-              className="proof-grid"
-            >
-              <div style={{ maxWidth: "640px" }}>
-                <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
-                  <span className="dot-mark" />
-                  Running today
-                </div>
-                <h2 className="display" style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)", marginBottom: "1rem" }}>
-                  Don&rsquo;t take our word for it. <em>Run the pipeline.</em>
-                </h2>
-                <p style={{ color: "var(--ink-muted)", fontSize: "1rem", lineHeight: 1.65 }}>
-                  The parts we&rsquo;re allowed to show run live on this site — the rest is
-                  documented as sanitized architecture. Feed the PO pipeline a sample
-                  purchase order and watch every validation gate fire.
-                </p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", alignItems: "flex-start" }}>
-                <Link href="/po-idp" className="btn btn-accent">
-                  Run the PO demo
-                  <span aria-hidden>→</span>
-                </Link>
-                <Link href="/work" className="btn-link">
-                  Browse everything we&rsquo;ve built
-                  <span aria-hidden>→</span>
-                </Link>
-              </div>
-            </div>
-          </RevealSection>
-          <hr className="rule" style={{ margin: "3.5rem 0" }} />
-          <RevealSection targets=".stats-grid > div">
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(4, 1fr)",
-                gap: "2rem",
-              }}
-              className="stats-grid"
-            >
-              <Stat figure="0" suffix="" label="customer documents processed on this website. A pilot runs in your tenant" />
-              <Stat figure="100" suffix="%" label="of AI outputs traced to the exact source text, or flagged for a person" />
-              <Stat figure="7" suffix="" label="independent validation layers between a document and your books" />
-              <Stat figure="60" prefix="<" suffix="sec" label="to turn a purchase order PDF into a validated, double-checked order" />
-            </div>
-          </RevealSection>
-        </div>
-        <style>{`
-          @media (max-width: 720px) {
-            .proof-grid { grid-template-columns: 1fr !important; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2rem 1.5rem !important; }
-          }
-        `}</style>
-      </section>
+        <section className={s.light}>
+          <div className={s.wrap}>
+            <MakeItHers />
+          </div>
+        </section>
 
-      {/* What holds it up */}
-      <section className="section" id="thesis">
-        <div className="container">
-          <RevealSection>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "minmax(180px, 220px) 1fr",
-                gap: "3rem",
-                alignItems: "start",
-              }}
-              className="thesis-grid"
-            >
-              <div>
-                <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center" }}>
-                  <span className="dot-mark" />
-                  What holds it up
-                </div>
-              </div>
-              <div style={{ maxWidth: "720px" }}>
-                <h2 className="display" style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", marginBottom: "1.5rem" }}>
-                  The model is <em>10%</em> of the system.
-                </h2>
-                <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", lineHeight: 1.7, marginBottom: "1.25rem" }}>
-                  A raw language model will always give you an answer — even when it&rsquo;s
-                  making one up. That&rsquo;s fine for brainstorming and fatal for orders,
-                  quotes, and customer email. What separates a demo from production is
-                  everything wrapped around the model: content gates, per-field source
-                  grounding, deterministic math, scoped tool permissions, governed
-                  memory, escalation paths, and a control plane that watches all of it.
-                </p>
-                <p style={{ fontSize: "1.1rem", lineHeight: 1.7 }}>
-                  That other 90% is what we build.
-                </p>
-              </div>
-            </div>
-          </RevealSection>
-        </div>
-        <style>{`
-          @media (max-width: 720px) {
-            .thesis-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
-          }
-        `}</style>
-      </section>
-
-      <hr className="rule" />
-
-      {/* Mission Control — pinned scrubbed centerpiece */}
-      <div id="mission-control">
-        <MissionControlScroll />
-      </div>
-
-      <hr className="rule" />
-
-      {/* How the pieces connect */}
-      <section className="section">
-        <div className="container">
-          <RevealSection>
-            <div style={{ marginBottom: "4rem", maxWidth: "720px" }}>
-              <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
-                <span className="dot-mark" />
-                One platform, not point solutions
-              </div>
-              <h2 className="display" style={{ fontSize: "clamp(1.9rem, 3.8vw, 2.75rem)" }}>
-                Every system feeds the next.
-              </h2>
-            </div>
-          </RevealSection>
-
-          <RevealSection targets=".connect-row">
-            <div style={{ display: "grid", gap: "0" }}>
-              <ConnectRow
-                num="A"
-                title="Documents in → orders out."
-                body="PO Intake reads inbound purchase orders, grounds every field to the source document across seven validation layers, and hands validated orders to the Quotes Hub and the customer-service system. No reconciled math, no order."
-                href="/po-idp"
-                link="PO IDP case study + live demo"
-              />
-              <ConnectRow
-                num="B"
-                title="A voice, not a chatbot."
-                body="An on-prem fine-tune trained on years of real sent email drafts replies that sound like the author. It powers the drafting agents inside Sales Hub and Quotes Hub — the tone model stays isolated from the data model."
-                href="/email-voice"
-                link="Email fine-tune case study"
-              />
-              <ConnectRow
-                num="C"
-                title="Orchestrated and observed."
-                body="Mission Control governs every agent across every platform: its prompt, its memory bindings, its tool permissions, its run history. Azure AI backed, Microsoft Entra ID secured, one pane of glass."
-                href="/mission-control"
-                link="Explore the interactive replica"
-              />
-            </div>
-          </RevealSection>
-        </div>
-      </section>
-
-      <hr className="rule" />
-
-      {/* Security answers */}
-      <section className="section">
-        <div className="container">
-          <RevealSection>
-            <div className="eyebrow" style={{ marginBottom: "1.25rem", display: "inline-flex", alignItems: "center" }}>
-              <span className="dot-mark" />
-              Before a security review
-            </div>
-            <h2
-              className="display"
-              style={{
-                fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-                maxWidth: "740px",
-                marginBottom: "2.5rem",
-              }}
-            >
-              Four answers, with no <em>certificate</em> implied.
-            </h2>
-          </RevealSection>
-          <RevealSection targets=".grid-2 > div">
-            <div className="grid-2">
-              {SECURITY_ANSWERS.map((item) => (
-                <div key={item.q} className="panel" style={{ padding: "1.5rem 1.75rem" }}>
-                  <h3 style={{ fontSize: "1.05rem", marginBottom: "0.65rem" }}>{item.q}</h3>
-                  <p style={{ color: "var(--ink-muted)", lineHeight: 1.65, fontSize: "0.95rem", margin: 0 }}>
-                    {item.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </RevealSection>
-        </div>
-      </section>
-
-      <hr className="rule" />
-
-      {/* Founder */}
-      <section className="section">
-        <div className="container">
-          <RevealSection>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "minmax(180px, 220px) 1fr",
-                gap: "3rem",
-                alignItems: "start",
-              }}
-              className="founder-grid"
-            >
-              <div>
-                <div className="eyebrow" style={{ display: "inline-flex", alignItems: "center" }}>
-                  <span className="dot-mark" />
-                  Who you&rsquo;ll work with
-                </div>
-              </div>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "240px 1fr",
-                  gap: "2.5rem",
-                  alignItems: "start",
-                  maxWidth: "980px",
-                }}
-                className="founder-inner"
-              >
-                <Image
-                  src="/colton.jpg"
-                  alt="Colton, founder of Clea Solutions"
-                  width={474}
-                  height={474}
-                  style={{
-                    width: "100%",
-                    height: "auto",
-                    borderRadius: "8px",
-                    border: "1px solid var(--rule)",
-                  }}
-                />
-                <div style={{ maxWidth: "720px" }}>
-                  <h2
-                    className="display"
-                    style={{
-                      fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-                      marginBottom: "1.5rem",
-                    }}
-                  >
-                    You&rsquo;ll work with me, not a team of <em>subcontractors.</em>
-                  </h2>
-                  <p style={{ color: "var(--ink-muted)", fontSize: "1.05rem", lineHeight: 1.7, marginBottom: "1.25rem" }}>
-                    I&rsquo;m Colton, the founder of Clea Solutions. I spent six years as an
-                    architectural sales rep for a commercial distributor before I ever built
-                    software. I don&rsquo;t come from a development background, and that&rsquo;s the point.
-                    I&rsquo;ve lived the problems these systems solve: the purchase orders keyed in
-                    by hand, the inbox that never empties, the quote that has to be right the
-                    first time.
-                  </p>
-                  <p style={{ color: "var(--ink-muted)", fontSize: "1.05rem", lineHeight: 1.7, marginBottom: "1.25rem" }}>
-                    So I spent the last year learning to build the fix myself, relentlessly.
-                    Today I design and run the agent infrastructure — orchestration, evals,
-                    guardrails, observability — behind a commercial distributor&rsquo;s sales,
-                    quoting, and customer-service platforms. Every case study on this
-                    site was built, deployed, and is maintained by me. When you call, you talk to the
-                    person who understands your day-to-day because I&rsquo;ve lived it, and who
-                    also writes the code.
-                  </p>
-                  <Link href="/contact" className="btn-link">
-                    {`See the ${PILOT_PRICE} pilot`}
-                    <span aria-hidden>→</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </RevealSection>
-        </div>
-        <style>{`
-          @media (max-width: 720px) {
-            .founder-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
-            .founder-inner { grid-template-columns: 1fr !important; gap: 2rem !important; }
-            .founder-inner img { max-width: 280px; }
-          }
-        `}</style>
-      </section>
-
-      <hr className="rule" />
-
-      {/* The offer */}
-      <section className="section">
-        <div className="container">
-          <RevealSection>
-            <div style={{ maxWidth: "720px" }}>
-              <h2 className="display" style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", marginBottom: "1.25rem" }}>
-                Bring one job. We&rsquo;ll build it with your team.
-              </h2>
-              <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", lineHeight: 1.7, marginBottom: "2rem" }}>
-                {`Start with a free 30-minute call about a job that’s open right now. If it’s a fit, the pilot is ${PILOT_PRICE} and takes ${PILOT_LENGTH}. It runs in your tenant, on your documents, and you own what gets built.`}
+        <div className={s.day} id="tuesday" style={{ scrollMarginTop: 68 }}>
+          <div className={s.wrap}>
+            <div className={s.open}>
+              <h2>Now work her Tuesday.</h2>
+              <p>
+                Dana’s on commission. She sells to architects, chases contractors, and has an hour of email before her first
+                stop. You’re Dana. Press the buttons.
               </p>
-              <Link href="/contact" className="btn btn-primary">
-                Set up the call
-                <span aria-hidden>→</span>
-              </Link>
             </div>
-          </RevealSection>
+          </div>
+          <Bar />
+          <div className={s.wrap}>
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>6:55 AM</span>
+                <h2>She’s short, with nine selling days left.</h2>
+                <p>
+                  There’s $27,650 of sold material sitting in the warehouse because nobody picked a delivery day. It doesn’t
+                  count until it ships. Text all three.
+                </p>
+              </div>
+              <Panel>
+                <Month />
+              </Panel>
+            </section>
+
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>7:02 AM</span>
+                <h2>Her email is already orders.</h2>
+                <p>
+                  Four people asked for samples four different ways. Each one’s been read and matched to the catalog. When it
+                  can’t tell which grey somebody means, it asks her.
+                </p>
+              </div>
+              <Panel>
+                <Samples />
+              </Panel>
+            </section>
+
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>7:05 AM</span>
+                <h2>Four jobs the ERP has never heard of.</h2>
+                <p>
+                  Somebody emails a finish schedule. Somebody texts a photo of the plans. The quote goes out, the job never gets
+                  logged, and nobody follows up.
+                </p>
+              </div>
+              <Panel>
+                <Jobs />
+              </Panel>
+            </section>
+
+            <section className={`${s.beat} ${s.side}`}>
+              <div className={s.head}>
+                <span className={s.time}>9:10 AM</span>
+                <h2>Eleven seconds in the car.</h2>
+                <p>
+                  The site walk’s over. She used to type this up at nine at night, or forget it. Now she says it once, before
+                  she pulls out of the lot.
+                </p>
+              </div>
+              <PhonePanel time="9:10" label="Dana’s phone after the site walk">
+                <CarNote />
+              </PhonePanel>
+            </section>
+
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>12:00 PM</span>
+                <h2>Eleven architects at lunch. The deck’s done.</h2>
+                <p>
+                  It opens on their own building, because Dana’s always does. Flip through it, then ask it what architects always
+                  ask. The answers come off the product sheet and the warehouse count.
+                </p>
+              </div>
+              <Panel>
+                <Deck />
+              </Panel>
+            </section>
+
+            <section className={`${s.beat} ${s.side}`} data-flip="">
+              <div className={s.head}>
+                <span className={s.time}>1:20 PM</span>
+                <h2>An hour and a half, wide open.</h2>
+                <p>
+                  Sales Hub knows who’s close, who has open work, and who she hasn’t seen since February. Pick one, and it texts
+                  them for her.
+                </p>
+              </div>
+              <PhonePanel time="1:20" label="Dana’s route for the day">
+                <Route />
+              </PhonePanel>
+            </section>
+
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>2:50 PM</span>
+                <h2>A brochure before she leaves the parking lot.</h2>
+                <p>Pick who it’s for and what goes in it. It pulls the photos, the slip ratings and the lead times.</p>
+              </div>
+              <Panel>
+                <Brochure />
+              </Panel>
+            </section>
+
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>4:15 PM</span>
+                <h2>The follow-ups went out without her.</h2>
+                <p>Samples that landed. Quotes that went quiet. Bids that were due yesterday. Everybody got asked.</p>
+              </div>
+              <Panel>
+                <Sent />
+              </Panel>
+            </section>
+
+            <section className={s.beat}>
+              <div className={s.head}>
+                <span className={s.time}>4:40 PM</span>
+                <h2>Thirty-two empty days this summer.</h2>
+                <p>Dana asked for this one in plain English. Everybody on this list has open jobs with her and hasn’t seen her in months.</p>
+              </div>
+              <Panel>
+                <Calendar />
+              </Panel>
+            </section>
+
+            <Recap />
+          </div>
+        </div>
+
+        <section className={s.dark}>
+          <div className={s.wrap}>
+            <div className={s.head}>
+              <h2>Dana’s worked so well that everybody copied it.</h2>
+              <p>
+                Then they made it their own. Same company, same data, same Tuesday morning. Four of them side by side.
+              </p>
+            </div>
+            <FourPhones />
+          </div>
+        </section>
+
+        <section className={s.light}>
+          <div className={s.wrap}>
+            <div className={s.head}>
+              <h2>It all started with Dana’s.</h2>
+              <p>
+                A rep copies a workspace, changes what they want, and adds something nobody else had. Then somebody copies theirs.
+                Tap a name to open it.
+              </p>
+            </div>
+            <Tree />
+          </div>
+        </section>
+
+        <section className={s.light}>
+          <div className={s.wrap}>
+            <Yours />
+          </div>
+        </section>
+
+        <section className={s.dark}>
+          <div className={s.wrap}>
+            <div className={s.head}>
+              <h2>Reps change the screen. You keep the keys.</h2>
+              <p>Dana can paint it purple. She can’t change a price, and she only sees her own accounts.</p>
+            </div>
+            <div className={s.keys}>
+              <div>
+                <h3>Theirs</h3>
+                <ul>
+                  <li>What’s on the screen, and in what order</li>
+                  <li>Colors, type size, language</li>
+                  <li>Which follow-ups go out on their own, and how they sound</li>
+                  <li>Tools they build, and who gets a copy</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Yours, and locked</h3>
+                <ul>
+                  <li>Prices and price lists</li>
+                  <li>Customer, order and stock records</li>
+                  <li>Slip ratings, fire ratings, every product fact</li>
+                  <li>Who sees which accounts, and what gets written to the ERP</li>
+                </ul>
+              </div>
+            </div>
+            <h3 className={s.teamHead}>And this is your Monday sales meeting.</h3>
+            <Team />
+            <p className={s.leave}>
+              When Dana takes a job in Denver, everything she built stays with you, along with every copy.
+            </p>
+          </div>
+        </section>
+      </DayProvider>
+
+      <section className={c.sec}>
+        <div className={c.wrap}>
+          <Hours />
         </div>
       </section>
-    </>
-  );
-}
 
-const SECURITY_ANSWERS = [
-  {
-    q: "Where does a prompt live?",
-    a: "In your tenant, with the agent that uses it. This website never receives your customer documents, quotes, or purchase orders.",
-  },
-  {
-    q: "Who can turn an agent off?",
-    a: "You can. External actions are draft-only: the agent does not send mail, and it does not promote its own CRM write. Remove the tool scope and that call stops.",
-  },
-  {
-    q: "What is in a run log?",
-    a: "Which agent ran, which tool it called, the outcome, and whether a person took over. Enough to reconstruct the run. This is not a signed, immutable audit product.",
-  },
-  {
-    q: "Do you have SOC 2?",
-    a: "No. A written agreement covers the engagement. The pilot runs in your tenant, so your existing controls still wrap it.",
-  },
-];
+      <section className={c.sec}>
+        <div className={`${c.wrap} ${c.survey}`}>
+          <h2>Architects want your reps in the room. They want an answer fast, too.</h2>
+          <p>
+            In an American Institute of Architects survey of 400 people, 73% favored meeting reps face to face. Only 36% were
+            satisfied with how responsive reps were.{" "}
+            <a href="https://www.architectmagazine.com/?p=344861" target="_blank" rel="noopener noreferrer">
+              Architect magazine wrote it up in 2019
+            </a>
+            . A rep who’s typing can’t do either one.
+          </p>
+        </div>
+      </section>
 
-function Stat({
-  figure,
-  label,
-  prefix,
-  suffix,
-}: {
-  figure: string;
-  label: string;
-  prefix?: string;
-  suffix?: string;
-}) {
-  return (
-    <div>
-      <div className="stat-figure">
-        {prefix && <span style={{ fontSize: "0.55em", color: "var(--ink-muted)", marginRight: "0.05em" }}>{prefix}</span>}
-        <em>{figure}</em>
-        {suffix && <span style={{ fontSize: "0.55em", color: "var(--ink-muted)", marginLeft: "0.05em" }}>{suffix}</span>}
-      </div>
-      <span className="stat-label">{label}</span>
-    </div>
-  );
-}
+      <section className={c.sec}>
+        <div className={c.wrap}>
+          <h2>When to buy from somebody else.</h2>
+          <div className={c.options}>
+            <div>
+              <h3>Your ERP’s own AI</h3>
+              <p>
+                If everything your reps need already lives in your ERP, turn that on first. It’s the shortest path, and you may
+                already be paying for it.
+              </p>
+            </div>
+            <div>
+              <h3>A big platform</h3>
+              <p>
+                If you have a data team and the budget to match, somebody like Palantir can do more than I can.{" "}
+                <a href="https://stockanalysis.com/stocks/pltr/transcripts/831738-aipcon-12/" target="_blank" rel="noopener noreferrer">
+                  FleetPride
+                </a>
+                , a truck parts distributor with around 400 stores, works customer bids on it.
+              </p>
+            </div>
+            <div className={c.us}>
+              <h3>Clea</h3>
+              <p>
+                If your reps sell to architects and contractors, and you want something they’ll open on their own, call me. One
+                rep’s running on it in {PILOT_LENGTH}, for {PILOT_PRICE}, and it’s built by somebody who did the job for six years.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-function ConnectRow({
-  num,
-  title,
-  body,
-  href,
-  link,
-}: {
-  num: string;
-  title: string;
-  body: string;
-  href: string;
-  link: string;
-}) {
-  return (
-    <div
-      className="connect-row"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(180px, 220px) 1fr",
-        gap: "3rem",
-        alignItems: "start",
-        padding: "2.5rem 0",
-        borderTop: "1px solid var(--rule)",
-      }}
-    >
-      <div className="mono" style={{ fontSize: "0.72rem", color: "var(--accent)", letterSpacing: "0.14em", paddingTop: "0.4rem" }}>
-        {num} —
-      </div>
-      <div style={{ maxWidth: "720px" }}>
-        <h3 className="display" style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)", marginBottom: "0.85rem" }}>
-          {title}
-        </h3>
-        <p style={{ color: "var(--ink-muted)", fontSize: "1rem", lineHeight: 1.7, marginBottom: "1rem" }}>{body}</p>
-        <Link href={href} className="btn-link" style={{ fontSize: "0.92rem" }}>
-          {link}
-          <span aria-hidden>→</span>
-        </Link>
-      </div>
-      <style>{`
-        @media (max-width: 720px) {
-          .connect-row { grid-template-columns: 1fr !important; gap: 1rem !important; }
-        }
-      `}</style>
+      <section className={c.sec} id="start" style={{ scrollMarginTop: 68 }}>
+        <div className={c.wrap}>
+          <h2>
+            {PILOT_LENGTH[0].toUpperCase() + PILOT_LENGTH.slice(1)}. One rep. {PILOT_PRICE}.
+          </h2>
+          <ol className={c.weeks}>
+            {PILOT_STEPS.map((x) => (
+              <li key={x.when}>
+                <span>{x.when}</span>
+                <h3>{x.title}</h3>
+                <p>{x.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={c.sec}>
+        <div className={c.wrap}>
+          <h2>What’s real today, and what’s a demo.</h2>
+          <div className={c.real}>
+            <div>
+              <span>Built</span>
+              <h3>Sales Hub</h3>
+              <p>
+                Approvals, CRM, email, samples, meetings, routes and submittals, running on example data. The write-up shows the
+                real screens and what broke along the way.
+              </p>
+              <Link href="/sales-hub">See the real screens</Link>
+            </div>
+            <div>
+              <span>Try it now</span>
+              <h3>Purchase orders</h3>
+              <p>
+                A PO goes in, a sales order comes out, and any line it isn’t sure about goes to a person. There’s a sample PO on
+                this site you can run.
+              </p>
+              <Link href="/po-idp">Run the demo</Link>
+            </div>
+            <div>
+              <span>In development</span>
+              <h3>Copies like Ray’s and Theo’s</h3>
+              <p>
+                Reps changing their own screens and copying each other is what I’m building now. What you used on this page is a
+                demo of it. The pilot is where yours gets built.
+              </p>
+              <a href="#start">See the two weeks</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={c.sec}>
+        <div className={`${c.wrap} ${c.founder}`}>
+          <Image src="/colton.jpg" alt="Colton, founder of Clea Solutions" width={474} height={474} sizes="340px" />
+          <div>
+            <h2>I did this job for six years before I wrote any code.</h2>
+            <p>
+              I’m Colton. I was an architectural sales rep for a commercial distributor. I keyed in the orders, I had the inbox
+              that never emptied, and I did my call notes at the kitchen table.
+            </p>
+            <p>
+              Then I taught myself to build the fix. When you call Clea, you get me. I’m the one who’ll sit with your reps, and I’m
+              the one who writes the software.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={c.sec}>
+        <div className={c.wrap}>
+          <h2>Fair questions.</h2>
+          <dl className={c.qa}>
+            {QUESTIONS.map((x) => (
+              <div key={x.q}>
+                <dt>{x.q}</dt>
+                <dd>{x.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className={c.sec} id="call" style={{ scrollMarginTop: 68 }}>
+        <div className={`${c.wrap} ${c.call}`}>
+          <div>
+            <h2>Tell me about one of your reps.</h2>
+            <p className={c.lead}>
+              Thirty minutes, free. I read every message myself and write back within two business days, usually sooner.
+            </p>
+          </div>
+          <StartForm />
+        </div>
+      </section>
     </div>
   );
 }

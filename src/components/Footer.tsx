@@ -4,7 +4,7 @@ import { PILOT_PRICE } from "@/data/offer";
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid var(--rule)", marginTop: "6rem" }}>
+    <footer style={{ borderTop: "1px solid var(--rule)", marginTop: "2rem" }}>
       <div className="container footer-grid">
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.5rem" }}>
@@ -20,7 +20,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="muted" style={{ fontSize: "0.9rem", maxWidth: "420px" }}>
-            One picture of your business, and everyone works from it their own way.
+            Software that fits each person on your team. For materials distributors.
             Your data stays{" "}
             <em className="text-accent-deep" style={{ fontStyle: "normal" }}>inside your walls</em>.
           </p>
