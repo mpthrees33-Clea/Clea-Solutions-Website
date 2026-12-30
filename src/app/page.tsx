@@ -37,7 +37,7 @@ export default function Home() {
             <p className={s.fine}>
               Go ahead, click around. The company, the customers and the numbers are made up. My month, Presentations and
               Calendar are new for this demo. The rest of the menu comes from{" "}
-              <Link href="/sales-hub">the Sales Hub I built</Link>.
+              <Link href="/sales-hub">the Sales Hub I’m building</Link>.
             </p>
           </div>
         </section>
@@ -321,11 +321,11 @@ export default function Home() {
           <h2>What’s real today, and what’s a demo.</h2>
           <div className={c.real}>
             <div>
-              <span>Built</span>
+              <span>Working build</span>
               <h3>Sales Hub</h3>
               <p>
-                Approvals, CRM, email, samples, meetings, routes and submittals, running on example data. The write-up shows the
-                real screens and what broke along the way.
+                Approvals, CRM, email, samples, meetings, routes and submittals, running on example data. I’m still
+                building it, and no reps use it yet. The write-up shows the real screens and what broke along the way.
               </p>
               <Link href="/sales-hub">See the real screens</Link>
             </div>

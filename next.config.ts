@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
+// Cloudflare adds its Web Analytics script at the edge, from a versioned path
+// (/beacon.min.js/<version>), so the whole host is allowed. It reports back to
+// /cdn-cgi/rum on this same site, which connect-src 'self' already covers.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",

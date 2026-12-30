@@ -30,9 +30,17 @@ export default function PrivacyPage() {
               What we collect
             </h2>
             <p>
-              The contact form asks for your name, email address, an optional phone
-              number, and your message. That&rsquo;s it. We don&rsquo;t use analytics
-              scripts or advertising pixels on this site.
+              The contact form asks for your name, company, email address, an optional
+              phone number, and your message.
+            </p>
+            <p style={{ marginTop: "0.85rem" }}>
+              We count visits with Cloudflare Web Analytics. It shows us which pages get
+              opened, which site people came from, and their country, browser and type of
+              device. Cloudflare says it{" "}
+              <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer" className="btn-link">
+                doesn&rsquo;t collect or use visitors&rsquo; personal data
+              </a>
+              . We don&rsquo;t use advertising pixels.
             </p>
           </div>
           <div>

@@ -33,12 +33,12 @@ const CAPABILITIES = [
   {
     num: "03",
     title: "Multi-step sample orders",
-    body: "A guided flow assembles multi-line sample orders against the live catalog. CRM writes are draft-only by design — the agent's auth scope literally does not include promoting its own drafts.",
+    body: "A guided flow assembles multi-line sample orders against the catalog. CRM writes are draft-only by design — the agent's auth scope literally does not include promoting its own drafts.",
   },
   {
     num: "04",
     title: "CRM pipeline, kanban style",
-    body: "The pipeline view the reps actually use day to day. The assistant reads it to prioritize follow-ups; the human owns every stage change that matters.",
+    body: "Every open job by stage, laid out the way a rep works it. The assistant reads it to prioritize follow-ups; the human owns every stage change that matters.",
   },
 ];
 
@@ -183,7 +183,7 @@ const INCIDENTS = [
 "no JSON object in model output"`,
     title: "Live models don't behave like scripts",
     story:
-      "The first live night escalated 11 of 19 runs. The deployed code asked for JSON in prose and regex-scraped the reply — live Claude chatted its way through the tool loop and ended in sentences. The structured-output rework (schema transmitted as a submit_result tool, plus one repair turn) was already on the branch; production just wasn't running it yet.",
+      "The first live night escalated 11 of 19 runs. The deployed code asked for JSON in prose and regex-scraped the reply — live Claude chatted its way through the tool loop and ended in sentences. The structured-output rework (schema transmitted as a submit_result tool, plus one repair turn) was already on the branch; the deployed build just wasn't running it yet.",
     fix: "Merged. Every one of those escalations disappeared.",
   },
   {
@@ -218,11 +218,10 @@ batch msgbatch_018ACQ… status: in_progress`,
 const OUTCOMES = [
   { figure: "33/34", label: "agent runs succeeded on the first fully-live night — zero escalations, zero failures" },
   { figure: "$0.91", label: "total model cost for a complete overnight run on live Claude" },
-  { figure: "0", label: "AI-sent emails. Every draft is reviewed and sent by a person" },
-  { figure: "100%", label: "of assistant answers grounded in CRM or catalog records, or refused" },
+  { figure: "0", label: "emails the build can send by itself. Every draft waits for a person" },
 ];
-// TODO(Colton): swap the first two tiles for real anonymized production
-// adoption numbers (rep interactions/week, voice adoption) when available.
+// These are test results from the demo data. No reps use Sales Hub yet.
+// TODO(Colton): add real adoption numbers once a pilot is running.
 
 export default function SalesHubPage() {
   return (
@@ -240,20 +239,21 @@ export default function SalesHubPage() {
             A field rep&rsquo;s whole day, <em>one tool.</em>
           </h1>
           <p style={{ fontSize: "1.15rem", color: "var(--ink-muted)", maxWidth: "680px", lineHeight: 1.65, marginBottom: "2.5rem" }}>
-            Sales Hub is the workspace a flooring distributor&rsquo;s outside reps run
-            their day from: a voice-first AI assistant, multi-step sample ordering, a
-            CRM kanban, and private-label crossover lookup. The AI in it is real,
-            scoped, and observed — built by someone who spent six years in the
-            passenger seat doing this job.
+            Sales Hub is a workspace for outside reps at materials distributors: a
+            voice-first AI assistant, multi-step sample ordering, a CRM kanban, and
+            private-label crossover lookup. The AI in it is real, scoped, and observed —
+            and it&rsquo;s being built by someone who spent six years in the passenger
+            seat doing this job.
           </p>
-          <ConfidentialityNote systemName="Sales Hub">
-            The production Sales Hub runs inside an employer&rsquo;s Microsoft
-            environment behind Entra ID and can&rsquo;t be shown with live data. A{" "}
-            <a href="https://mpthrees33-clea.github.io/Sales-Hub/" target="_blank" rel="noopener noreferrer" className="btn-link">
-              public shell of the app
-            </a>{" "}
-            is open to click through, and the architecture below documents how the
-            in-tenant version actually works.
+          <ConfidentialityNote label="IN DEVELOPMENT">
+            Sales Hub is still being built, and no reps are using it yet. The screens
+            below are the working build on made-up data, and the architecture shows how
+            it&rsquo;s designed to run inside a company&rsquo;s own Microsoft environment.
+            You can{" "}
+            <Link href="/#hub" className="btn-link">
+              try a demo on the homepage
+            </Link>
+            .
           </ConfidentialityNote>
         </div>
       </section>
@@ -352,11 +352,11 @@ export default function SalesHubPage() {
               (03) · Inside the open build
             </div>
             <h2 className="display" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", maxWidth: "820px", marginBottom: "1.5rem" }}>
-              The production hub is confidential. <em>Its architecture isn&rsquo;t.</em>
+              Real screens, <em>made-up data.</em>
             </h2>
             <p style={{ fontSize: "0.95rem", color: "var(--ink-muted)", maxWidth: "680px", lineHeight: 1.65, marginBottom: "2.5rem" }}>
-              These screens are the open-source sibling of the in-tenant build — the same
-              agent harness running on seeded, fictional demo data, reproducible from{" "}
+              These screens are the open build: the agent harness running on seeded,
+              fictional demo data, reproducible from{" "}
               <a href="https://github.com/mpthrees33-Clea/Sales-Hub" target="_blank" rel="noopener noreferrer" className="btn-link">
                 source
               </a>{" "}
@@ -446,7 +446,7 @@ export default function SalesHubPage() {
 
       <hr className="rule" />
 
-      {/* The first live night — a production debugging story */}
+      {/* The first live night — the first run on live models, still on demo data */}
       <section className="section">
         <div className="container">
           <RevealSection>
@@ -455,11 +455,11 @@ export default function SalesHubPage() {
               (05) · The first live night
             </div>
             <h2 className="display" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", maxWidth: "860px", marginBottom: "1.5rem" }}>
-              Then the API keys went in, <em>and the demo met production.</em>
+              Then the API keys went in, <em>and the demo met real models.</em>
             </h2>
             <p style={{ fontSize: "0.95rem", color: "var(--ink-muted)", maxWidth: "700px", lineHeight: 1.65, marginBottom: "3rem" }}>
               A deterministic demo proves the architecture; live models prove the engineering.
-              The first night on real Claude models surfaced four failure modes the demo had
+              The first night on real Claude models, still on demo data, surfaced four failure modes the demo had
               masked — each diagnosed from the run ledger, fixed, and verified green the same
               evening. The error messages below are the real ones.
             </p>
@@ -511,12 +511,12 @@ export default function SalesHubPage() {
           <RevealSection>
             <div className="eyebrow" style={{ marginBottom: "1.5rem", display: "inline-flex", alignItems: "center" }}>
               <span className="dot-mark" />
-              (06) · Outcomes
+              (06) · Test results
             </div>
             <h2 className="display" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", marginBottom: "3rem" }}>
-              Adopted, because it was built for the job.
+              What the test runs showed.
             </h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "2rem" }} className="sh-stats">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2rem" }} className="sh-stats">
               {OUTCOMES.map((o) => (
                 <div key={o.label}>
                   <div className="stat-figure">
@@ -528,7 +528,7 @@ export default function SalesHubPage() {
             </div>
             <style>{`
               @media (max-width: 720px) {
-                .sh-stats { grid-template-columns: repeat(2, 1fr) !important; }
+                .sh-stats { grid-template-columns: 1fr !important; }
               }
             `}</style>
           </RevealSection>
