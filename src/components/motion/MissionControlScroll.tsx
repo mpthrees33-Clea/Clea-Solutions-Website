@@ -169,7 +169,7 @@ export default function MissionControlScroll() {
               ))}
             </div>
             <Link href="/mission-control" className="btn btn-accent" style={{ marginTop: "0.25rem" }}>
-              Explore the interactive replica
+              Try the interactive demo
               <span aria-hidden>→</span>
             </Link>
           </div>

@@ -1,13 +1,12 @@
 /**
- * Sanitized Mission Control dataset.
+ * Mission Control demo dataset.
  *
- * This mirrors the SHAPE of the production control plane (agents, tools,
- * memory, connections, activity) with mock names and mock data. The real
- * system runs inside an employer Azure tenant behind Microsoft Entra ID
- * and cannot be shown publicly.
+ * Mission Control is in development and isn't running at any company. The
+ * agents, tools, memory, connections and activity here are made up to show
+ * how it's designed to work.
  *
- * Node positions are on a fixed 1200x700 design grid shared by the
- * homepage scroll graph and the /mission-control interactive demo.
+ * Node positions are on a fixed 1200x700 design grid shared by the /work
+ * scroll graph and the /mission-control interactive demo.
  */
 
 export type NodePos = { x: number; y: number };

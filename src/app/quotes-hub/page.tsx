@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ConfidentialityNote from "@/components/ConfidentialityNote";
+import StatusNote from "@/components/StatusNote";
 import MobileFlow from "@/components/MobileFlow";
 import RevealSection from "@/components/motion/RevealSection";
 
 export const metadata: Metadata = {
   title: "Quotes Hub · Clea Solutions",
   description:
-    "An agentic quoting platform: inbound request to priced draft quote with per-field grounding, deterministic pricing, pipeline follow-ups, and grounded Q&A. Architecture case study.",
+    "An agentic quoting platform: inbound request to priced draft quote with per-field grounding, deterministic pricing, pipeline follow-ups, and grounded Q&A. In development.",
 };
 
 const CAPABILITIES = [
@@ -81,18 +81,25 @@ export default function QuotesHubPage() {
           </Link>
           <div className="eyebrow" style={{ margin: "2.5rem 0 1.5rem", display: "inline-flex", alignItems: "center" }}>
             <span className="dot-mark" />
-            (Case study) · Agentic quoting platform
+            (In development) · Agentic quoting platform
           </div>
           <h1 className="display" style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", marginBottom: "1.75rem", maxWidth: "900px" }}>
             Request in. Priced quote out. <em>Sources attached.</em>
           </h1>
           <p style={{ fontSize: "1.15rem", color: "var(--ink-muted)", maxWidth: "680px", lineHeight: 1.65, marginBottom: "2.5rem" }}>
-            Quotes Hub is an agentic quoting platform for a commercial flooring
-            distributor: four cooperating AI capabilities that turn an inbound request
-            into a priced, human-approved quote — and keep working the pipeline after
-            it&rsquo;s sent. Deployed inside the company&rsquo;s Microsoft environment.
+            Quotes Hub is an agentic quoting platform for materials distributors: four
+            cooperating AI capabilities that turn an inbound request into a priced,
+            human-approved quote — and keep working the pipeline after it&rsquo;s sent.
           </p>
-          <ConfidentialityNote systemName="Quotes Hub" />
+          <StatusNote>
+            Quotes Hub is still being built, and no company is running it yet. This page
+            shows how it&rsquo;s designed to work inside your own Microsoft environment.
+            The first step, reading a purchase order, has{" "}
+            <Link href="/po-idp" className="btn-link">
+              a demo you can run
+            </Link>
+            .
+          </StatusNote>
         </div>
       </section>
 
@@ -172,7 +179,7 @@ export default function QuotesHubPage() {
             </div>
             <p style={{ marginTop: "1.5rem", color: "var(--ink-muted)", fontSize: "0.92rem", maxWidth: "680px", lineHeight: 1.65 }}>
               The agents inside this pipeline — Quote Builder, PO Intake, Crossover
-              Lookup, and the voice-match drafter — are all governed from{" "}
+              Lookup, and the voice-match drafter — are designed to be governed from{" "}
               <Link href="/mission-control" className="btn-link">Mission Control</Link>, where
               their prompts, tool scopes, and memory bindings live.
             </p>
@@ -191,7 +198,7 @@ export default function QuotesHubPage() {
               (03) · Rules
             </div>
             <h2 className="display" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", marginBottom: "3rem" }}>
-              Two rules the pipeline does not break.
+              Two rules it&rsquo;s built on.
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 320px))", gap: "2rem" }} className="qh-stats">
               {OUTCOMES.map((o) => (

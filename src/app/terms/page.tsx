@@ -25,9 +25,8 @@ export default function TermsPage() {
             work we do. We keep it accurate, but nothing here is a contractual promise.
           </p>
           <p>
-            Case studies and demos on this site show real systems, and some example
-            outputs use placeholder names and details. Where that&rsquo;s the case, the
-            page says so.
+            Some products on this site are still being built, and the demos use
+            placeholder names and details. Where that&rsquo;s the case, the page says so.
           </p>
           <p>
             Client engagements are governed by a written agreement between us, not by

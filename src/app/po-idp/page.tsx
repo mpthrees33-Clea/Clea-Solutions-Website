@@ -109,9 +109,9 @@ export default function POIDPPage() {
               lineHeight: 1.65,
             }}
           >
-            Orders that took minutes of manual keying now process in seconds, and anything
+            An order that takes minutes to key by hand takes seconds here, and anything
             the system isn&rsquo;t sure about goes to a person, not into your books. Built
-            for a commercial flooring distributor, on the conviction that an AI should
+            for materials distributors, on the conviction that an AI should
             never be the last word on a number: every value must trace back to the source
             document, two models must agree, and the math must reconcile to the cent.
           </p>

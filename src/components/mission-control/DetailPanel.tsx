@@ -21,8 +21,8 @@ export default function DetailPanel({ selectedId }: { selectedId: string | null 
       <Shell>
         <p style={{ color: "var(--ink-faint)", fontSize: "0.9rem", lineHeight: 1.7 }}>
           Select an agent to inspect its system prompt, tool permissions, memory
-          bindings, and guardrails — the same four things the production control
-          plane governs for every agent.
+          bindings, and guardrails — the four things Mission Control is built to
+          govern for every agent.
         </p>
       </Shell>
     );
@@ -109,7 +109,7 @@ export default function DetailPanel({ selectedId }: { selectedId: string | null 
         >
           {agent.systemPromptExcerpt}
           {"\n\n"}
-          <span style={{ color: "var(--ink-faint)" }}>— sanitized excerpt · full prompt version-controlled in the production control plane</span>
+          <span style={{ color: "var(--ink-faint)" }}>— example prompt, written for this demo</span>
         </pre>
       )}
 

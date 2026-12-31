@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ConfidentialityNote from "@/components/ConfidentialityNote";
+import StatusNote from "@/components/StatusNote";
 import MobileFlow from "@/components/MobileFlow";
 import RevealSection from "@/components/motion/RevealSection";
 import Screenshot from "@/components/Screenshot";
@@ -16,7 +16,7 @@ import shotPoIntake from "../../../public/sales-hub/po-intake.png";
 export const metadata: Metadata = {
   title: "Sales Hub · Clea Solutions",
   description:
-    "A field rep's whole day in one tool: voice-first AI assistant, sample orders, CRM pipeline, and crossover lookup — with every AI capability scoped and observed. Architecture case study.",
+    "A field rep's whole day in one tool: voice-first AI assistant, sample orders, CRM pipeline, and crossover lookup — with every AI capability scoped and observed. In development.",
 };
 
 const CAPABILITIES = [
@@ -233,7 +233,7 @@ export default function SalesHubPage() {
           </Link>
           <div className="eyebrow" style={{ margin: "2.5rem 0 1.5rem", display: "inline-flex", alignItems: "center" }}>
             <span className="dot-mark" />
-            (Case study) · Field sales workspace
+            (In development) · Field sales workspace
           </div>
           <h1 className="display" style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", marginBottom: "1.75rem", maxWidth: "900px" }}>
             A field rep&rsquo;s whole day, <em>one tool.</em>
@@ -245,7 +245,7 @@ export default function SalesHubPage() {
             and it&rsquo;s being built by someone who spent six years in the passenger
             seat doing this job.
           </p>
-          <ConfidentialityNote label="IN DEVELOPMENT">
+          <StatusNote>
             Sales Hub is still being built, and no reps are using it yet. The screens
             below are the working build on made-up data, and the architecture shows how
             it&rsquo;s designed to run inside a company&rsquo;s own Microsoft environment.
@@ -254,7 +254,7 @@ export default function SalesHubPage() {
               try a demo on the homepage
             </Link>
             .
-          </ConfidentialityNote>
+          </StatusNote>
         </div>
       </section>
 
@@ -333,9 +333,9 @@ export default function SalesHubPage() {
             </div>
             <p style={{ marginTop: "1.5rem", color: "var(--ink-muted)", fontSize: "0.92rem", maxWidth: "680px", lineHeight: 1.65 }}>
               The Field Voice Assistant and Voice-Match Email Drafter are two of the
-              seven agents governed from{" "}
-              <Link href="/mission-control" className="btn-link">Mission Control</Link> —
-              same prompts, tool scopes, and guardrails you can inspect in the replica.
+              seven agents in the{" "}
+              <Link href="/mission-control" className="btn-link">Mission Control</Link>{" "}
+              demo, where you can inspect their prompts, tool scopes, and guardrails.
             </p>
           </RevealSection>
         </div>

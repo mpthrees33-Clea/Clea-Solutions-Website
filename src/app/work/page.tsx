@@ -15,6 +15,8 @@ type Project = {
   language: string;
   href: string;
   isLiveDemo: boolean;
+  /** Shown in place of "Open" or "Case study". */
+  status?: string;
   sourceUrl: string;
 };
 
@@ -22,7 +24,7 @@ const PLATFORM: Project[] = [
   {
     name: "Mission Control · The Agent Control Plane",
     description:
-      "A visual graph of every agent across every platform — prompts, memory bindings, tool permissions, and run history governed in one place. Azure AI backed, Entra ID secured. Explore the sanitized interactive replica.",
+      "In development. A visual graph of every agent across every platform — prompts, memory bindings, tool permissions, and run history governed in one place. Designed for Azure AI and Entra ID. Try the interactive demo.",
     language: "Every agent, observed, from one pane of glass",
     href: "/mission-control",
     isLiveDemo: true,
@@ -31,19 +33,21 @@ const PLATFORM: Project[] = [
   {
     name: "Quotes Hub · Agentic Quoting Platform",
     description:
-      "Four cooperating AI capabilities: inbound request → priced draft quote with per-field grounding, catalog and private-label crossover, follow-ups drafted in the rep's voice, and grounded Q&A over quote history. Deployed inside a distributor's Microsoft environment.",
+      "In development. Four cooperating AI capabilities: inbound request → priced draft quote with per-field grounding, catalog and private-label crossover, follow-ups drafted in the rep's voice, and grounded Q&A over quote history. Designed to run inside your own Microsoft environment.",
     language: "Request in → priced quote out, sources attached",
     href: "/quotes-hub",
     isLiveDemo: false,
+    status: "In development",
     sourceUrl: "https://github.com/mpthrees33-clea",
   },
   {
     name: "Sales Hub · Field Sales Workspace",
     description:
-      "In development. A field rep's whole day in one tool: voice-first AI assistant with grounded answers, multi-step sample orders, CRM kanban, and crossover lookup. The AI is scoped — draft-only writes, human sends every email. The case study now shows the open build: real screenshots, an interactive run trace, and the engineering decisions behind it.",
+      "In development. A field rep's whole day in one tool: voice-first AI assistant with grounded answers, multi-step sample orders, CRM kanban, and crossover lookup. The AI is scoped — draft-only writes, human sends every email. The write-up shows the open build: real screenshots, an interactive run trace, and the engineering decisions behind it.",
     language: "A field rep's whole day in one tool",
     href: "/sales-hub",
     isLiveDemo: false,
+    status: "In development",
     sourceUrl: "https://github.com/mpthrees33-clea/Sales-Hub",
   },
   {
@@ -58,7 +62,7 @@ const PLATFORM: Project[] = [
   {
     name: "Email in Your Own Voice · Built On-Prem",
     description:
-      "An AI trained on years of real sent email so its drafts sound like the author, not a bot. Trained and running entirely on our own hardware — it powers the drafting agents inside Sales Hub and Quotes Hub.",
+      "An AI trained on years of real sent email so its drafts sound like the author, not a bot. Trained and running entirely on our own hardware — built to power the drafting agents inside Sales Hub and Quotes Hub.",
     language: "The voice model behind the platform's drafting agents",
     href: "/email-voice",
     isLiveDemo: false,
@@ -111,8 +115,8 @@ export default function WorkPage() {
                 the story on the homepage
               </Link>
               . Documents become orders, orders become quotes, and every agent is
-              observed from one control plane. The standalone tools are live and open
-              to try right now.
+              observed from one control plane. The platform is still in development. The
+              standalone tools are live and open to try right now.
             </p>
           </div>
 
@@ -266,7 +270,7 @@ function ProjectGroup({
                 </div>
 
                 <span className="work-row-action">
-                  {p.isLiveDemo ? "Open" : "Case study"}
+                  {p.status ?? (p.isLiveDemo ? "Open" : "Case study")}
                   <span aria-hidden>→</span>
                 </span>
               </a>

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ConfidentialityNote from "@/components/ConfidentialityNote";
+import StatusNote from "@/components/StatusNote";
 import RevealSection from "@/components/motion/RevealSection";
 import MissionControlDemo from "./MissionControlDemo";
 
 export const metadata: Metadata = {
   title: "Mission Control · Clea Solutions",
   description:
-    "One pane of glass for every agent: prompts, memory, tools, and run history, governed from a single control plane. Interactive sanitized replica of a production system.",
+    "One pane of glass for every agent: prompts, memory, tools, and run history, governed from a single control plane. In development, with an interactive demo.",
 };
 
 const CAPABILITIES = [
@@ -88,7 +88,7 @@ export default function MissionControlPage() {
           </Link>
           <div className="eyebrow" style={{ margin: "2.5rem 0 1.5rem", display: "inline-flex", alignItems: "center" }}>
             <span className="dot-mark" />
-            (Platform) · Agent control plane
+            (In development) · Agent control plane
           </div>
           <h1
             className="display"
@@ -114,7 +114,10 @@ export default function MissionControlPage() {
             prompts, memory, tool permissions, and run history are governed in one
             place. This is what turns a pile of AI features into infrastructure.
           </p>
-          <ConfidentialityNote systemName="Mission Control" />
+          <StatusNote>
+            Mission Control is still being built, and no company is running it yet. The
+            demo below shows how it&rsquo;s designed to work, with made-up agents and data.
+          </StatusNote>
         </div>
       </section>
 
@@ -123,13 +126,13 @@ export default function MissionControlPage() {
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: "1.5rem", display: "inline-flex", alignItems: "center" }}>
             <span className="dot-mark" />
-            (01) · Interactive replica
+            (01) · Interactive demo
           </div>
           <h2 className="display" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", marginBottom: "0.85rem" }}>
             Click an agent. Read its contract.
           </h2>
           <p style={{ color: "var(--ink-muted)", maxWidth: "680px", lineHeight: 1.65, marginBottom: "2rem" }}>
-            Each node is a real pattern from the production system: an agent with a
+            Each node is an agent the way it&rsquo;s designed to run: with a
             scoped prompt, an explicit tool allowlist, governed memory, and guardrails
             that route low confidence to a person. The activity strip below replays a
             typical morning — simulated, labeled as such.
@@ -140,13 +143,13 @@ export default function MissionControlPage() {
 
       <hr className="rule" />
 
-      {/* What the production system governs */}
+      {/* What it governs */}
       <section className="section">
         <div className="container">
           <RevealSection>
             <div className="eyebrow" style={{ marginBottom: "1.5rem", display: "inline-flex", alignItems: "center" }}>
               <span className="dot-mark" />
-              (02) · What the production system governs
+              (02) · What it governs
             </div>
             <h2 className="display" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", maxWidth: "760px", marginBottom: "3rem" }}>
               Agents are easy. <em>Governance</em> is the product.
